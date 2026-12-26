@@ -1,0 +1,18 @@
+[outline_zoom]
+NAME = "大纲聚焦"
+ENABLE = true
+# 聚焦目标识别模式: "auto"（自动识别标题与嵌套列表） | "heading"（仅标题章节） | "list"（仅列表项）
+MODE = "auto"
+# 快捷键（留空 "" 可禁用）
+HOTKEY_ZOOM_IN = "ctrl+alt+z"
+HOTKEY_ZOOM_OUT = "ctrl+alt+ArrowUp"
+HOTKEY_RESET = "ctrl+alt+shift+z"
+# 聚焦状态下按 Esc 退回上一层（不干扰搜索栏/弹窗/右键菜单）
+ESC_TO_ZOOM_OUT = true
+# 在已聚焦的同一节点再次按聚焦快捷键时自动退出聚焦
+TOGGLE_ON_SAME_TARGET = true
+# 聚焦时点击左侧大纲栏中被隐藏的标题: "focus"（切换聚焦） | "exit"（退出聚焦） | "ignore"
+OUTLINE_CLICK_BEHAVIOR = "focus"
+SHOW_BREADCRUMB = true
+SHOW_NOTIFICATION = true
+BREADCRUMB_MAX_LENGTH = 36

@@ -1,0 +1,43 @@
+# typora-outline-zoom
+
+> CSS-only Outline Zoom (hoisting) + breadcrumb navigation plugin for Typora (`obgnail/typora_plugin`).
+
+## Runtime & Prerequisites
+- Host: Typora with `obgnail/typora_plugin` installed (requires `<plugin-dir>/global/core/plugin.js` and `<plugin-dir>/global/settings/`).
+- Tooling: Node.js >= 18, zero npm dependencies.
+
+## Commands (Non-Interactive)
+- Test: `npm test` (runs `node --test tests/*.test.js`, exit 0 on pass).
+- Install: `node scripts/install.js --plugin-dir "<typora_plugin_dir>"` (idempotent; backs up to `<plugin-dir>/outline-zoom-backups/`; validates TOML via `smol-toml.js` if present).
+- Uninstall: `node scripts/uninstall.js --plugin-dir "<typora_plugin_dir>" [--keep-config]` (backs up before removing `outline_zoom.js` and `[outline_zoom]` section).
+
+## Configuration (`[outline_zoom]` in `settings.user.toml`)
+- `ENABLE`: boolean (default `true`)
+- `NAME`: string (default `"大纲聚焦"`)
+- `MODE`: `"auto"` | `"heading"` | `"list"` (default `"auto"`)
+- `HOTKEY_ZOOM_IN`: string (default `"ctrl+alt+z"`)
+- `HOTKEY_ZOOM_OUT`: string (default `"ctrl+alt+ArrowUp"`)
+- `HOTKEY_RESET`: string (default `"ctrl+alt+shift+z"`)
+- `ESC_TO_ZOOM_OUT`: boolean (default `true`)
+- `TOGGLE_ON_SAME_TARGET`: boolean (default `true`)
+- `OUTLINE_CLICK_BEHAVIOR`: `"focus"` | `"exit"` | `"ignore"` (default `"focus"`)
+- `SHOW_BREADCRUMB`: boolean (default `true`)
+- `SHOW_NOTIFICATION`: boolean (default `true`)
+- `BREADCRUMB_MAX_LENGTH`: number (default `36`)
+
+## Plugin Actions (`plugin.call(action, meta)`)
+- `toggle_or_zoom_in`: Zoom into target at cursor; resets if already focused on the same element and `TOGGLE_ON_SAME_TARGET=true`.
+- `zoom_in`: Zoom into target (heading or nested list item per `MODE`).
+- `zoom_heading`: Force heading-section zoom regardless of list nesting.
+- `zoom_out`: Step up one level along the breadcrumb chain (or reset at top level).
+- `reset`: Exit zoom mode and clear all `.oz-*` classes.
+
+## File Map
+- `outline_zoom.js`: `OutlineZoomPlugin` (`BasePlugin`) + pure exported helpers (`resolveZoomTarget`, `buildBreadcrumbChain`, `applyZoomClasses`, `clearZoomClasses`, etc.).
+- `settings.example.toml`: Default `[outline_zoom]` TOML configuration block.
+- `scripts/install.js`: Non-interactive installer with backup, rollback, and permission fallback.
+- `scripts/uninstall.js`: Non-interactive uninstaller with backup and TOML section stripping.
+- `tests/zoom-core.test.js`: Pure DOM/tree unit tests for heading, list, and hybrid zoom logic.
+- `tests/plugin.test.js`: Plugin lifecycle, hotkey/Escape guard, and context menu integration tests.
+- `tests/installer.test.js`: Isolated temp-directory install/uninstall/idempotency tests.
+- `.github/workflows/test.yml`: CI workflow running `npm test` on Node 18/20/22.
